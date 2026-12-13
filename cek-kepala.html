@@ -5,9 +5,9 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-EDY6N54TD0');</script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kepala Check-Up™ — Cek Overthinking dan Burnout karena Kerja | The 40 Reset</title>
-<meta name="description" content="10 pertanyaan, 2 speedometer. Cek seberapa tinggi overthinking dan burnout kamu. Gratis, tanpa registrasi, jawabanmu tidak disimpan.">
+<meta name="description" content="8 pertanyaan, 2 speedometer. Cek seberapa tinggi overthinking dan burnout kamu. Gratis, tanpa registrasi, jawabanmu tidak disimpan.">
 <meta name="theme-color" content="#050505">
-<meta property="og:title" content="Kepala Check-Up™ — Cek Overthinking dan Burnout karena Kerja"><meta property="og:description" content="10 pertanyaan. 2 speedometer. Overthinking dan burnout kamu di angka berapa?"><meta property="og:type" content="website">
+<meta property="og:title" content="Kepala Check-Up™ — Cek Overthinking dan Burnout karena Kerja"><meta property="og:description" content="8 pertanyaan. 2 speedometer. Overthinking dan burnout kamu di angka berapa?"><meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#030303;--text:#fff7ec;--muted:#c9bcae;--soft:#efe2cf;--gold:#f4b943;--gold2:#ffd66d;--line:rgba(255,255,255,.13);--line2:rgba(255,255,255,.08);--max:1080px}
@@ -152,14 +152,14 @@ a{color:inherit;text-decoration:none}
    <div class="screen on" id="kcIntro">
     <div class="kicker">KEPALA CHECK-UP™ · GRATIS</div>
     <h2>CEK OVERTHINKING DAN <span>BURNOUT KARENA KERJA</span></h2>
-    <p class="lead">Jawab 10 pertanyaan singkat. Dua speedometer akan menunjukkan seberapa tinggi overthinking dan burnout kamu sekarang.</p>
-    <div class="chips"><span>10 pertanyaan</span><span>±2 menit</span><span>Tanpa registrasi</span><span>Jawaban tidak disimpan</span></div>
+    <p class="lead">Jawab 8 pertanyaan singkat. Dua speedometer akan menunjukkan seberapa tinggi overthinking dan burnout kamu sekarang.</p>
+    <div class="chips"><span>8 pertanyaan</span><span>±1,5 menit</span><span>Tanpa registrasi</span><span>Jawaban tidak disimpan</span></div>
     <button class="btn p" id="kcStart" type="button">MULAI CEK GRATIS →</button>
     <p class="note">Ini alat refleksi, bukan alat diagnosis, dan bukan pengganti psikolog atau psikiater. Angkanya hanya cerminan jawabanmu hari ini.</p>
    </div>
    <div class="screen" id="kcQuiz">
     <div class="prog"><i id="kcBar"></i></div>
-    <div class="pmeta"><span id="kcNum">1 / 10</span><span>Pikirkan 2 minggu terakhir</span></div>
+    <div class="pmeta"><span id="kcNum">1 / 8</span><span>Pikirkan 2 minggu terakhir</span></div>
     <div class="kq" id="kcText"></div>
     <div class="opts" id="kcOpts"></div>
     <button class="back" id="kcBack" type="button" hidden>← Pertanyaan sebelumnya</button>
@@ -201,14 +201,12 @@ a{color:inherit;text-decoration:none}
 var QS=[
  ["Aku membaca ulang pesan atasan atau rekan berkali-kali untuk menebak maksudnya.","O"],
  ["Libur dua hari pun, tenagaku tetap tidak terisi penuh.","B"],
- ["Aku memutar ulang kalimat yang kuucapkan di rapat atau obrolan kantor.","O"],
- ["Aku bangun pagi dalam keadaan sudah capek, sebelum kerja dimulai.","B"],
  ["Aku menyusun balasan di kepala untuk percakapan yang belum tentu terjadi.","O"],
- ["Aku mulai menjauh dari pekerjaan. Jawabanku sering jadi “terserah”.","B"],
+ ["Aku bangun pagi dalam keadaan sudah capek, sebelum kerja dimulai.","B"],
  ["Aku membayangkan hal terburuk yang bisa terjadi besok di kantor.","O"],
- ["Aku ragu pada kemampuanku di pekerjaan yang dulu terasa mudah.","B"],
+ ["Sudah lama aku tidak melakukan hal yang benar-benar kusukai.","B"],
  ["Akhir pekan terasa pendek karena Senin sudah ada di kepalaku.","O"],
- ["Hal kecil di pekerjaan terasa berat, dan aku menunda hal yang biasanya mudah.","B"]
+ ["Di rumah pun, aku ada tapi pikiranku tidak benar-benar bersama keluarga.","B"]
 ];
 var OPT=[["Tidak pernah",0],["Kadang",1],["Sering",2],["Hampir selalu",3]];
 var ans=[],i=0,$=function(id){return document.getElementById(id)};
@@ -222,7 +220,7 @@ var TXT={O:{g:"Kepalamu masih bisa berhenti. Pikiran kantor tidak ikut pulang te
  B:{g:"Tenagamu masih terjaga. Jaga kebiasaan yang membuatnya begitu.",y:"Ada tanda lelah yang mulai menumpuk. Lebih baik dibaca sekarang daripada menunggu sampai habis.",r:"Tanda lelahmu sudah banyak. Badanmu hadir di rumah, tapi kamu belum benar-benar ada di sana."}};
 function render(){
  var o=0,b=0;QS.forEach(function(q,j){if(q[1]==="O")o+=ans[j];else b+=ans[j]});
- var po=Math.round(o/15*100),pb=Math.round(b/15*100),zo=zone(po),zb=zone(pb);
+ var po=Math.round(o/12*100),pb=Math.round(b/12*100),zo=zone(po),zb=zone(pb);
  $("kcGO").innerHTML=gauge(0);$("kcGB").innerHTML=gauge(0);
  $("kcPO").textContent=po+"%";$("kcPB").textContent=pb+"%";
  $("kcZO").textContent=ZN[zo];$("kcZO").className="zone z-"+zo;$("kcZB").textContent=ZN[zb];$("kcZB").className="zone z-"+zb;
@@ -232,9 +230,9 @@ function render(){
  $("kcTitle").textContent=hi<=33?"Kepalamu masih longgar.":hi<=66?"Kepalamu mulai penuh.":"Kepalamu sudah penuh sesak.";
  var h,p;
  if(hi<=33){h="Jaga supaya tetap begitu.";p="Kamu belum perlu perbaikan besar. Ebook Kepala Belum Pulang dan 30 Days Reset Journal bisa jadi kebiasaan pencegah sebelum tekanan menumpuk."}
- else if(po-pb>=10){h="Mulai dari Langkah 2 dan 4.";p="Overthinking-mu lebih tinggi dari lelahmu. Langkah 2 membahas cara berhenti membuat skenario di kepala, dan Langkah 4 cara mematikan mode kantor setelah pulang. Jurnal 30 hari menyertainya sebagai bonus."}
- else if(pb-po>=10){h="Mulai dari Langkah 3 dan 5.";p="Lelahmu lebih tinggi dari putaran pikiranmu. Langkah 3 membahas cara berhenti memaksakan diri, dan Langkah 5 cara menghidupkan kembali hobimu. Jurnal 30 hari menyertainya sebagai bonus."}
- else{h="Mulai dari Langkah 1, lalu Langkah 6 dan 7.";p="Overthinking dan lelahmu naik bersamaan. Langkah 1 melatihmu sedikit lebih cuek, lalu Langkah 6 dan 7 membantumu hadir untuk orang tersayang dan membangun hidup di luar pekerjaan. Jurnal 30 hari menyertainya sebagai bonus."}
+ else if(po-pb>=10){h="Mulai dari Langkah 1, 2, dan 4.";p="Overthinking-mu lebih tinggi dari lelahmu. Langkah 1 melatihmu sedikit lebih cuek, Langkah 2 membahas cara berhenti membuat skenario di kepala, dan Langkah 4 cara mematikan mode kantor setelah pulang. Jurnal 30 hari menyertainya sebagai bonus."}
+ else if(pb-po>=10){h="Mulai dari Langkah 3, 5, dan 6.";p="Lelahmu lebih tinggi dari putaran pikiranmu. Langkah 3 membahas cara berhenti memaksakan diri, Langkah 5 cara menghidupkan kembali hobimu, dan Langkah 6 cara hadir untuk orang yang kamu sayangi. Jurnal 30 hari menyertainya sebagai bonus."}
+ else{h="Mulai dari Langkah 1, lalu Langkah 3 dan 7.";p="Overthinking dan lelahmu naik bersamaan. Langkah 1 melatihmu sedikit lebih cuek, lalu Langkah 3 dan 7 membantumu berhenti memaksakan diri dan membangun hidup di luar pekerjaan. Jurnal 30 hari menyertainya sebagai bonus."}
  $("kcRcH").textContent=h;$("kcRcP").textContent=p;$("kcHelp").hidden=!(po>=67||pb>=67);
  if(typeof gtag==="function")gtag("event","cek_kepala_selesai");
  $("kcEbook").hidden=false;show("kcResult");
