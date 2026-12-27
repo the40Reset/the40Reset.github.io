@@ -387,4 +387,27 @@ m.addEventListener('click',o);m.addEventListener('keydown',function(e){if(e.key=
 z.addEventListener('click',function(){z.classList.remove('on')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')z.classList.remove('on')})})();
 </script>
+<style>
+/* tampilan desktop saja, HP tidak berubah */
+@media(min-width:900px){
+header .w{max-width:1240px}
+.bar{flex-direction:column;align-items:center;gap:10px}
+header nav{flex-wrap:nowrap;justify-content:center;gap:6px;font-size:13px}header nav a{padding:6px 9px}
+html{scroll-padding-top:108px}
+.hero .w{min-height:max(520px,calc(100vh - 110px));max-height:760px}
+.hero figure{left:42%}.hero figure:after{left:-2px;background:linear-gradient(90deg,#f6f3f1 2px,rgba(246,243,241,0) 22%)}
+.hero .w>div{max-width:min(540px,48%)}
+.hero h1{font-size:clamp(34px,3.9vw,54px)}
+.dock{left:auto;right:20px;bottom:20px;padding:0;background:none;border:0}.dock .c{display:none}
+.dock .wa{box-shadow:0 6px 18px rgba(0,0,0,.28)}body{padding-bottom:0}
+.ngg>div{max-width:760px;margin:auto}
+.ttg{grid-template-columns:420px 1fr;max-width:1000px}.ttg img{max-width:420px}
+.shots{grid-template-columns:repeat(5,1fr)}
+}
+@media(min-width:1280px){
+.bar{flex-direction:row;justify-content:space-between}
+header nav a{padding:8px 10px}html{scroll-padding-top:72px}
+.hero .w{min-height:max(520px,calc(100vh - 70px))}
+}
+</style>
 </body></html>
